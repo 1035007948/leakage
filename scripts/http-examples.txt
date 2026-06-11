@@ -1,0 +1,204 @@
+# 漏损分级计算 API HTTP 示例
+
+## 健康检查
+GET http://localhost:8080/health
+
+###>
+
+## 创建水表读数
+POST http://localhost:8080/api/v1/meter-readings/
+Content-Type: application/json
+
+{
+  "meter_code": "M-TEST-001",
+  "meter_name": "测试水表",
+  "area_code": "A001",
+  "area_name": "东区一期",
+  "reading": 1500.0
+}
+
+###>
+
+## 查询水表读数列表
+GET http://localhost:8080/api/v1/meter-readings/
+
+###>
+
+## 查询水表读数(按区域)
+GET http://localhost:8080/api/v1/meter-readings/?area_code=A001
+
+###>
+
+## 查询漏损疑点
+GET http://localhost:8080/api/v1/leakage-suspects/
+
+###>
+
+## 查询漏损疑点(按等级筛选)
+GET http://localhost:8080/api/v1/leakage-suspects/?level=高
+
+###>
+
+## 查询片区管线
+GET http://localhost:8080/api/v1/area-pipelines/
+
+###>
+
+## 批量导入片区管线
+POST http://localhost:8080/api/v1/area-pipelines/batch-import
+Content-Type: application/json
+
+{
+  "pipelines": [
+    {
+      "pipeline_code": "P-TEST-001",
+      "pipeline_name": "测试管线",
+      "area_code": "A001",
+      "area_name": "东区一期",
+      "length": 100.5,
+      "material": "PE"
+    }
+  ]
+}
+
+###>
+
+## 查询复核任务
+GET http://localhost:8080/api/v1/review-tasks/
+
+###>
+
+## 查询复核任务(按状态)
+GET http://localhost:8080/api/v1/review-tasks/?status=待复核
+
+###>
+
+## 复核任务异常聚合
+GET http://localhost:8080/api/v1/review-tasks/aggregate?area_code=A001
+
+###>
+
+## 查询派修单
+GET http://localhost:8080/api/v1/repair-orders/
+
+###>
+
+## 查询派修单历史
+GET http://localhost:8080/api/v1/repair-orders/history?suspect_id=test-id
+
+###>
+
+## 查询用水曲线
+GET http://localhost:8080/api/v1/water-curves/
+
+###>
+
+## 查询高风险用水曲线
+GET http://localhost:8080/api/v1/water-curves/high-risk
+
+###>
+
+## 查询关闭结论
+GET http://localhost:8080/api/v1/close-conclusions/
+
+###>
+
+## 查询规则配置
+GET http://localhost:8080/api/v1/rules/
+
+###>
+
+## 计算漏损发现率
+POST http://localhost:8080/api/v1/calculate/
+Content-Type: application/json
+
+{
+  "type": "detection_rate",
+  "area_code": "A001",
+  "start_date": "2024-01-01",
+  "end_date": "2024-12-31"
+}
+
+###>
+
+## 计算复核完成率
+POST http://localhost:8080/api/v1/calculate/
+Content-Type: application/json
+
+{
+  "type": "completion_rate",
+  "area_code": "A001"
+}
+
+###>
+
+## 计算维修后回落率
+POST http://localhost:8080/api/v1/calculate/
+Content-Type: application/json
+
+{
+  "type": "recovery_rate",
+  "area_code": "A001"
+}
+
+###>
+
+## 获取片区漏损优先级
+GET http://localhost:8080/api/v1/calculate/area-priority
+
+###>
+
+## 获取调度容量
+POST http://localhost:8080/api/v1/calculate/
+Content-Type: application/json
+
+{
+  "type": "capacity"
+}
+
+###>
+
+## 检测调度冲突
+GET http://localhost:8080/api/v1/calculate/conflicts
+
+###>
+
+## 获取预警信息
+GET http://localhost:8080/api/v1/calculate/warnings
+
+###>
+
+## 获取总体统计
+GET http://localhost:8080/api/v1/statistics/overall
+
+###>
+
+## 获取总体统计(按片区)
+GET http://localhost:8080/api/v1/statistics/overall?area_code=A001
+
+###>
+
+## 导出漏损疑点数据
+GET http://localhost:8080/api/v1/export/?type=suspects&format=json
+
+###>
+
+## 导出水表读数数据
+GET http://localhost:8080/api/v1/export/?type=meter_readings&format=json
+
+###>
+
+## 查询审计日志
+GET http://localhost:8080/api/v1/audit/
+
+###>
+
+## 按实体查询审计日志
+GET http://localhost:8080/api/v1/audit/entity?entity_type=review_task&entity_id=test-id
+
+###>
+
+## 重置种子数据
+POST http://localhost:8080/api/v1/seed/reset
+
+###>
